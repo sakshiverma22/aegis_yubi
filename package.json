@@ -1,0 +1,16 @@
+{
+  "name": "aegis-wealth-intelligence",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/engine.test.mjs tests/api.test.mjs",
+    "test:invariants": "node --test tests/engine.test.mjs tests/api.test.mjs",
+    "simulate": "node server.mjs --headless",
+    "bench": "node bench.mjs",
+    "check:docs": "node check-docs.mjs",
+    "ui": "node server.mjs",
+    "verify": "npm test && npm run simulate && npm run bench"
+  }
+}

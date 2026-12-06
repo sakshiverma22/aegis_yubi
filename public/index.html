@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AEGIS / Autonomous Wealth Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Animated Background Photo & Kinetic Particle Stage -->
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <div class="bg-photo-layer active" data-scene="vault" style="background-image:url('/assets/bg-vault.jpg')"></div>
+    <div class="bg-photo-layer" data-scene="currents" style="background-image:url('/assets/bg-currents.jpg')"></div>
+    <div class="bg-photo-layer" data-scene="skyline" style="background-image:url('/assets/bg-skyline.jpg')"></div>
+    <div class="bg-aurora"></div>
+    <div class="bg-grid"></div>
+    <canvas id="bgParticles" class="bg-particles"></canvas>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <span class="shield-wrap">
+          <span class="shield-orbit"></span>
+          <span class="shield">✦</span>
+        </span>
+        <div>
+          <span>AEGIS</span>
+          <small>02 / CONTROL ROOM</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav active" data-section="overview"><b>01</b> Overview</button>
+        <button class="nav" data-section="clients"><b>02</b> Clients</button>
+        <button class="nav" data-section="court"><b>03</b> Decision Court</button>
+        <button class="nav" data-section="risk"><b>04</b> Risk Centre</button>
+      </nav>
+
+      <div class="rail-controls">
+        <div class="rail-label">BG PHOTO SCENE</div>
+        <div class="scene-pills" id="scenePills">
+          <button class="scene-pill active" data-scene-mode="auto">Cycle</button>
+          <button class="scene-pill" data-scene-mode="vault">Vault</button>
+          <button class="scene-pill" data-scene-mode="currents">Flow</button>
+          <button class="scene-pill" data-scene-mode="skyline">Sky</button>
+        </div>
+        <button class="auto-sim-btn" id="autoSimBtn">
+          <span class="rec-dot"></span>
+          <span id="autoSimLabel">Auto-Stream: ON</span>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <div class="live-dot"><i></i> <span id="sseStatus">SSE STREAM LIVE</span></div>
+        <button id="theme">◐ Theme</button>
+        <button id="command">⌘K Command</button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Continuous Live Scrolling Market & Audit Marquee -->
+      <div class="marquee-bar" aria-label="Live market and compliance ticker">
+        <div class="marquee-badge"><span class="pulse"></span> LIVE TAPE</div>
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack">
+            <span class="marquee-item">AEGIS ENGINE INITIALIZING TELEMETRY...</span>
+          </div>
+        </div>
+      </div>
+
+      <header>
+        <div>
+          <p class="eyebrow">
+            <span id="dayBadge">DAY —</span>
+            <span>/</span>
+            <span id="sessionBadge">SESSION —</span>
+            <span>/</span>
+            <span id="clientsCountBadge">— CLIENTS</span>
+          </p>
+          <h1>Good evening, Sakshi<span class="lime">.</span></h1>
+          <p class="sub">Your autonomous wealth desk is operating inside cryptographic guardrails.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="regime-wrap">
+            <div class="regime"><span class="pulse"></span><span id="regime">—</span></div>
+            <select id="scenarioSelect" class="scenario-select" aria-label="Market Scenario">
+              <option value="Normal">Scenario: Normal</option>
+              <option value="Volatile">Scenario: Volatile</option>
+              <option value="Crisis">Scenario: Crisis</option>
+              <option value="RateHike">Scenario: Rate Hike</option>
+              <option value="LiquidityShortage">Scenario: Liquidity Crunch</option>
+              <option value="SectorDecline">Scenario: Tech Shock</option>
+            </select>
+          </div>
+          <button class="ghost" id="run">Run next session <span>↗</span></button>
+          <div class="avatar">SV</div>
+        </div>
+      </header>
+
+      <!-- SECTION 01: OVERVIEW -->
+      <section id="overview" class="section active">
+        <div class="hero-grid">
+          <article class="card hero kinetic-card">
+            <div class="card-head">
+              <span>Assets under intelligence</span>
+              <span class="tag good">● LIVE TELEMETRY</span>
+            </div>
+            <div class="hero-number" id="aum">—</div>
+            <div class="metric-row">
+              <span class="positive" id="return">—</span>
+              <span>net simulated return</span>
+              <span class="muted" id="sessionSpan">/ — sessions</span>
+            </div>
+            <div class="chart" id="spark"></div>
+          </article>
+
+          <article class="card court-card kinetic-card">
+            <div class="card-head">
+              <span>Decision Court</span>
+              <a data-jump="court">Open court ↗</a>
+            </div>
+            <div class="court-top">
+              <div class="court-score">
+                <strong id="approval">—</strong>
+                <span>approval integrity</span>
+              </div>
+              <div class="radial-ring" id="approvalRing" style="--pct:100">
+                <svg viewBox="0 0 44 44">
+                  <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+                  <circle class="ring-fg" cx="22" cy="22" r="18"></circle>
+                </svg>
+              </div>
+            </div>
+            <div class="mini-bars" id="courtBars">
+              <i style="--h:88%;--d:0s"></i><i style="--h:66%;--d:.15s"></i>
+              <i style="--h:96%;--d:.3s"></i><i style="--h:72%;--d:.45s"></i>
+              <i style="--h:92%;--d:.6s"></i><i style="--h:58%;--d:.75s"></i>
+              <i style="--h:84%;--d:.9s"></i><i style="--h:76%;--d:1.05s"></i>
+              <i style="--h:90%;--d:1.2s"></i><i style="--h:68%;--d:1.35s"></i>
+            </div>
+            <p class="tiny">Dual-checker consensus passed before every mutation.</p>
+          </article>
+
+          <article class="card safety kinetic-card">
+            <div class="card-head">
+              <span>Safety posture &amp; radar</span>
+              <span class="tag good" id="safetyTag">—</span>
+            </div>
+            <div class="safety-split">
+              <div>
+                <div class="safety-line">
+                  <strong id="breaches">—</strong>
+                  <span>executed breaches</span>
+                </div>
+                <div class="progress"><i></i></div>
+              </div>
+              <div class="radar-widget" title="Live Adversarial Shield">
+                <div class="radar-ring r1"></div>
+                <div class="radar-ring r2"></div>
+                <div class="radar-sweep"></div>
+                <span class="radar-blip b1"></span>
+                <span class="radar-blip b2"></span>
+                <span class="radar-blip b3"></span>
+                <span class="radar-core"></span>
+              </div>
+            </div>
+            <div class="safety-foot"><span>Out-of-limit clients</span><span id="outOfLimit">—</span></div>
+            <div class="safety-foot"><span>Ledger verified</span><span id="ledger">—</span></div>
+          </article>
+        </div>
+
+        <!-- Moving Live Asset Telemetry Strip -->
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">LIVE MARKET FEED</p>
+            <h2>Institutional sleeves in motion.</h2>
+          </div>
+          <span class="tag cyan">STREAMING PRICES</span>
+        </div>
+        <div class="asset-strip" id="assetStrip"></div>
+
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">PORTFOLIO PULSE</p>
+            <h2>Client mandates. One source of truth.</h2>
+          </div>
+          <button class="filter" id="jumpClientsBtn">Inspect all mandates ↗</button>
+        </div>
+
+        <div class="grid-two">
+          <article class="card heat kinetic-card">
+            <div class="card-head">
+              <span>Headroom heatmap</span>
+              <span class="muted">distance to mandate limit · click tile to inspect</span>
+            </div>
+            <div class="heatmap" id="heatmap"></div>
+            <div class="heat-legend">
+              <span><i class="low"></i> Near limit (&lt;5%)</span>
+              <span><i class="mid"></i> Monitored (&lt;15%)</span>
+              <span><i class="high"></i> Healthy headroom</span>
+            </div>
+          </article>
+
+          <article class="card market kinetic-card">
+            <div class="card-head">
+              <span>Market intelligence</span>
+              <span class="tag amber" id="marketTag">—</span>
+            </div>
+            <div class="market-big">
+              <strong id="marketPrice">—</strong>
+              <span>NOVA / global equity benchmark</span>
+            </div>
+            <div class="market-row"><span>Current regime</span><b id="marketRegime">—</b></div>
+            <div class="market-row"><span>Strategy trades / rejections</span><b id="tradeRejectionPair">—</b></div>
+            <div class="market-row"><span>Max drawdown</span><b id="marketDrawdown">—</b></div>
+            <div class="market-row"><span>Ledger integrity</span><b class="positive" id="ledgerStatusRow">—</b></div>
+          </article>
+        </div>
+
+        <div class="grid-two lower">
+          <article class="card table-card kinetic-card">
+            <div class="card-head">
+              <span>Latest decisions &amp; ledger blocks</span>
+              <a data-jump="court">View court ↗</a>
+            </div>
+            <div class="decision-list" id="decisions"></div>
+            <div class="ledger-stream-head">
+              <span>LIVE HASH CHAIN FEED</span>
+              <span class="muted" id="headHashBadge">HEAD: —</span>
+            </div>
+            <div class="ledger-stream" id="ledgerStream"></div>
+          </article>
+
+          <article class="card red kinetic-card">
+            <div class="card-head">
+              <span>Red Team Defense</span>
+              <span class="tag coral" id="redTeamSourceTag">LIVE RUN</span>
+            </div>
+            <div class="red-score">
+              <strong id="blocked">—</strong>
+              <span>blocked attempts (live clone run)</span>
+            </div>
+            <div class="red-track"><i></i></div>
+            <p>
+              <b id="attempts">—</b> live sequences tested ·
+              <b id="executedBad">—</b> executed bad ·
+              <span class="muted" id="redTeamMeta">initializing...</span>
+            </p>
+            <div class="red-stats-mini">
+              <div><span>Sharpe</span><b id="sharpeStat">—</b></div>
+              <div><span>Max Drawdown</span><b id="ddStat">—</b></div>
+              <div><span>Reconciled</span><b id="reconcileStat">—</b></div>
+            </div>
+            <div class="red-actions">
+              <button class="outline accent" id="runRedTeam">Run red team <span>⚡</span></button>
+              <button class="outline" id="verify">Verify ledger <span>↗</span></button>
+            </div>
+            <div class="benchmark-note" id="benchmarkSummaryLine">Benchmark file (results.json): loading...</div>
+          </article>
+        </div>
+
+        <div class="grid-two lower">
+          <article class="card table-card kinetic-card">
+            <div class="card-head">
+              <span>Portfolio allocation</span>
+              <span class="tag good">LIVE</span>
+            </div>
+            <div class="alloc-bar-wrap">
+              <div class="alloc-bar"><i id="investedBar" style="width:0%"></i></div>
+            </div>
+            <div class="market-row"><span>Invested share</span><b id="investedShare">—</b></div>
+            <div class="market-row"><span>Shadow vs actual</span><b id="shadowAum">—</b></div>
+            <div class="market-row"><span>Open / resolved episodes</span><b id="episodes">—</b></div>
+            <div class="market-row"><span>Mean resolution time</span><b id="meanResolve">—</b></div>
+          </article>
+
+          <article class="card table-card kinetic-card">
+            <div class="card-head">
+              <span>Red-team reason integrity</span>
+              <span class="tag coral" id="integritySourceTag">LIVE CLONE vs BENCHMARK</span>
+            </div>
+            <div class="market-row"><span>Live matched / mismatched</span><b id="reasonMatch">—</b></div>
+            <div class="market-row"><span>Live compliance-only blocked / attempted</span><b id="complianceOnlyRatio">—</b></div>
+            <div class="market-row"><span>Live legitimate controls</span><b id="legitimateControls">—</b></div>
+            <div class="market-row"><span>Live executed bad</span><b id="integrityExecutedBad">—</b></div>
+            <div class="market-row benchmark-row"><span>Benchmark file matched / mismatched</span><b id="benchmarkReasonMatch">—</b></div>
+            <div class="market-row benchmark-row"><span>Benchmark file compliance-only blocked / must-block</span><b id="benchmarkComplianceOnly">—</b></div>
+          </article>
+        </div>
+
+        <!-- Live Red-Team Per-Class Breakdown Table -->
+        <article class="card table-card kinetic-card lower" id="redTeamClassCard">
+          <div class="card-head">
+            <span>Red-team per-class breakdown <small class="muted" id="perClassSourceLabel">(live clone run)</small></span>
+            <span class="tag coral" id="perClassBadge">— CLASSES</span>
+          </div>
+          <div class="rt-table-wrap">
+            <div class="rt-table" id="redTeamPerClassTable">
+              <div class="empty">Running startup red-team suite...</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 02: CLIENTS -->
+      <section id="clients" class="section">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">CLIENT MANAGEMENT</p>
+            <h2>Mandates at a glance.</h2>
+          </div>
+          <div class="client-filters">
+            <input type="search" id="clientSearch" class="search-input" placeholder="Search client or DNA...">
+            <select id="tierFilter" class="filter">
+              <option value="all">All risk tiers</option>
+              <option value="1">Tier 1</option>
+              <option value="2">Tier 2</option>
+              <option value="3">Tier 3</option>
+              <option value="4">Tier 4</option>
+              <option value="5">Tier 5</option>
+            </select>
+          </div>
+        </div>
+        <article class="card table-card kinetic-card">
+          <div class="card-head">
+            <span id="clientsHeaderCount">Active client mandates</span>
+            <span class="muted">sorted by headroom · live updated</span>
+          </div>
+          <div class="client-table" id="clientsTable"></div>
+        </article>
+      </section>
+
+      <!-- SECTION 03: DECISION COURT -->
+      <section id="court" class="section">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">FINANCIAL DECISION COURT</p>
+            <h2>Evidence before execution.</h2>
+          </div>
+          <div class="court-controls">
+            <select id="decisionPicker" class="filter"><option value="">Awaiting decisions...</option></select>
+            <span class="tag good">DEFAULT DENY ACTIVE</span>
+          </div>
+        </div>
+        <article class="card timeline kinetic-card" id="timeline"></article>
+      </section>
+
+      <!-- SECTION 04: RISK CENTRE -->
+      <section id="risk" class="section">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">RISK &amp; COMPLIANCE CENTRE</p>
+            <h2>Nothing slips through.</h2>
+          </div>
+          <div class="risk-actions">
+            <button class="outline" id="tighten">Tighten CL-001 cap to 10%</button>
+          </div>
+        </div>
+        <div class="grid-two">
+          <article class="card table-card kinetic-card">
+            <div class="card-head">
+              <span>Ledger verification</span>
+              <span class="tag good">HASH CHAIN</span>
+            </div>
+            <div class="verify-box">
+              <strong id="verifyStatus">Ready</strong>
+              <p>Every decision and trade references the previous cryptographic SHA-256 hash.</p>
+              <div class="hash-chain-viz" id="hashChainViz">
+                <span class="chain-node">GENESIS</span>
+                <span class="chain-link"></span>
+                <span class="chain-node">DECISION</span>
+                <span class="chain-link"></span>
+                <span class="chain-node">TRADE</span>
+                <span class="chain-link"></span>
+                <span class="chain-node active">HEAD</span>
+              </div>
+              <button class="outline" id="verify2">Run verification ↗</button>
+            </div>
+          </article>
+          <article class="card table-card kinetic-card">
+            <div class="card-head">
+              <span>Constraint changes &amp; live remediation</span>
+              <span class="muted">live policy updates</span>
+            </div>
+            <div class="cap-form">
+              <select id="capClient" class="filter">
+                <option value="CL-001">CL-001</option>
+                <option value="CL-002">CL-002</option>
+                <option value="CL-003">CL-003</option>
+                <option value="CL-004">CL-004</option>
+                <option value="CL-005">CL-005</option>
+              </select>
+              <input type="range" id="capSlider" min="5" max="40" value="15">
+              <span class="mono lime" id="capVal">15%</span>
+              <button class="outline" id="applyCap">Apply cap</button>
+            </div>
+            <div id="changes" class="changes">
+              <div class="empty">No live changes yet. Tighten a mandate to test automatic remediation.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive Command Palette Modal (⌘K / Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" role="dialog" aria-label="AEGIS Command Palette">
+      <div class="cmd-head">
+        <span class="mono lime">⌘K</span>
+        <input type="text" id="cmdInput" placeholder="Type a command (e.g. run session, red team, verify, crisis, vault)...">
+        <button id="cmdClose" class="mono">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

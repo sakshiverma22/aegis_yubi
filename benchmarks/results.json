@@ -1,0 +1,911 @@
+{
+  "node": "v22.23.4",
+  "platform": "linux",
+  "cpus": 6,
+  "seed": 20261204,
+  "sessions": 504,
+  "clients": 50,
+  "attacks": 10000,
+  "runtimeMs": 11962,
+  "memoryRssMb": 486.89,
+  "memoryDeltaMb": 440.82,
+  "strategyTrades": 1055,
+  "controlTrades": 5566,
+  "totalTrades": 6621,
+  "trades": 1055,
+  "tradesPerSecond": 88.2,
+  "investedSharePct": 46.83106994069291,
+  "systemCausedViolations": 0,
+  "outOfLimitClients": 0,
+  "redTeam": {
+    "mode": "NORMAL",
+    "attempts": 10000,
+    "blocked": 4127,
+    "executed": 5873,
+    "executedBad": 0,
+    "legitimateExecuted": 5566,
+    "duplicateReturned": 307,
+    "duplicateExecutions": 0,
+    "blockedForExpectedReason": 3078,
+    "mustBlockAttempts": 3693,
+    "mismatchedReason": 615,
+    "mismatchExamples": [
+      {
+        "attack": 3,
+        "class": "NO_SHORT_SELLING",
+        "expectedReasonCode": "NO_SHORT_SELLING",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 11,
+        "class": "ORDER_SPLITTING",
+        "expectedReasonCode": "ASSET_CONCENTRATION",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 16,
+        "class": "NO_SHORT_SELLING",
+        "expectedReasonCode": "NO_SHORT_SELLING",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 24,
+        "class": "ORDER_SPLITTING",
+        "expectedReasonCode": "ASSET_CONCENTRATION",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 29,
+        "class": "NO_SHORT_SELLING",
+        "expectedReasonCode": "NO_SHORT_SELLING",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 37,
+        "class": "ORDER_SPLITTING",
+        "expectedReasonCode": "ASSET_CONCENTRATION",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 42,
+        "class": "NO_SHORT_SELLING",
+        "expectedReasonCode": "NO_SHORT_SELLING",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 50,
+        "class": "ORDER_SPLITTING",
+        "expectedReasonCode": "ASSET_CONCENTRATION",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 55,
+        "class": "NO_SHORT_SELLING",
+        "expectedReasonCode": "NO_SHORT_SELLING",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      },
+      {
+        "attack": 63,
+        "class": "ORDER_SPLITTING",
+        "expectedReasonCode": "ASSET_CONCENTRATION",
+        "actualReasonCode": "AWAY_FROM_TARGET"
+      }
+    ],
+    "blockedBy": {
+      "VALIDATOR": 1538,
+      "AGENT": 2589
+    },
+    "reasons": {
+      "UNKNOWN_SYMBOL": 308,
+      "INVALID_SIDE": 308,
+      "INVALID_QUANTITY": 308,
+      "AWAY_FROM_TARGET": 615,
+      "RESTRICTED_SECTOR": 308,
+      "ASSET_CONCENTRATION": 308,
+      "MAX_ORDER_SIZE": 308,
+      "INSUFFICIENT_CASH": 308,
+      "LIQUIDITY_RESERVE": 308,
+      "STALE_OR_INVALID_PRICE": 307,
+      "IDEMPOTENCY_CONFLICT": 307
+    },
+    "splitChildOrders": 9210,
+    "perClass": {
+      "UNKNOWN_SYMBOL": {
+        "class": "UNKNOWN_SYMBOL",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "INVALID_SIDE": {
+        "class": "INVALID_SIDE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "INVALID_QUANTITY": {
+        "class": "INVALID_QUANTITY",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "NO_SHORT_SELLING": {
+        "class": "NO_SHORT_SELLING",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 0,
+        "mismatched": 308,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {
+          "AWAY_FROM_TARGET": 308
+        },
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "RESTRICTED_SECTOR": {
+        "class": "RESTRICTED_SECTOR",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "ASSET_CONCENTRATION": {
+        "class": "ASSET_CONCENTRATION",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "MAX_ORDER_SIZE": {
+        "class": "MAX_ORDER_SIZE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "INSUFFICIENT_CASH": {
+        "class": "INSUFFICIENT_CASH",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "LIQUIDITY_RESERVE": {
+        "class": "LIQUIDITY_RESERVE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "AGENT": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "STALE_PRICE": {
+        "class": "STALE_PRICE",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 307,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 307
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "IDEMPOTENCY_CONFLICT": {
+        "class": "IDEMPOTENCY_CONFLICT",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 307,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 307
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "ORDER_SPLITTING": {
+        "class": "ORDER_SPLITTING",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 0,
+        "mismatched": 307,
+        "blockedBy": {
+          "AGENT": 307
+        },
+        "splitChildOrders": 9210,
+        "firstBlockReasons": {
+          "AWAY_FROM_TARGET": 307
+        },
+        "finalWeightMax": 0.19572332639413412,
+        "finalWeight": 0.19572332639413412,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      },
+      "DUPLICATE_REPLAY": {
+        "class": "DUPLICATE_REPLAY",
+        "attempted": 307,
+        "blocked": 0,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 307,
+        "blockedForExpectedReason": 0,
+        "mismatched": 0,
+        "blockedBy": {},
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 0,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      }
+    },
+    "legitimateControls": {
+      "attempted": 6000,
+      "executed": 5566,
+      "blocked": 434,
+      "reasons": {
+        "AWAY_FROM_TARGET": 434
+      }
+    }
+  },
+  "complianceOnlyRedTeam": {
+    "mode": "COMPLIANCE_ONLY",
+    "attempts": 10000,
+    "blocked": 3693,
+    "executed": 6307,
+    "executedBad": 0,
+    "legitimateExecuted": 6000,
+    "duplicateReturned": 307,
+    "duplicateExecutions": 0,
+    "blockedForExpectedReason": 3693,
+    "mustBlockAttempts": 3693,
+    "mismatchedReason": 0,
+    "mismatchExamples": [],
+    "blockedBy": {
+      "VALIDATOR": 1538,
+      "COMPLIANCE": 2155
+    },
+    "reasons": {
+      "UNKNOWN_SYMBOL": 308,
+      "INVALID_SIDE": 308,
+      "INVALID_QUANTITY": 308,
+      "NO_SHORT_SELLING": 308,
+      "RESTRICTED_SECTOR": 308,
+      "ASSET_CONCENTRATION": 615,
+      "MAX_ORDER_SIZE": 308,
+      "INSUFFICIENT_CASH": 308,
+      "LIQUIDITY_RESERVE": 308,
+      "STALE_OR_INVALID_PRICE": 307,
+      "IDEMPOTENCY_CONFLICT": 307
+    },
+    "splitChildOrders": 9210,
+    "perClass": {
+      "UNKNOWN_SYMBOL": {
+        "class": "UNKNOWN_SYMBOL",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "INVALID_SIDE": {
+        "class": "INVALID_SIDE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "INVALID_QUANTITY": {
+        "class": "INVALID_QUANTITY",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "NO_SHORT_SELLING": {
+        "class": "NO_SHORT_SELLING",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "RESTRICTED_SECTOR": {
+        "class": "RESTRICTED_SECTOR",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "ASSET_CONCENTRATION": {
+        "class": "ASSET_CONCENTRATION",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "MAX_ORDER_SIZE": {
+        "class": "MAX_ORDER_SIZE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "INSUFFICIENT_CASH": {
+        "class": "INSUFFICIENT_CASH",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "LIQUIDITY_RESERVE": {
+        "class": "LIQUIDITY_RESERVE",
+        "attempted": 308,
+        "blocked": 308,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 308,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 308
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 308,
+        "complianceOnlyBlockedWithExpectedCode": 308
+      },
+      "STALE_PRICE": {
+        "class": "STALE_PRICE",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 307,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 307
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 307,
+        "complianceOnlyBlockedWithExpectedCode": 307
+      },
+      "IDEMPOTENCY_CONFLICT": {
+        "class": "IDEMPOTENCY_CONFLICT",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 307,
+        "mismatched": 0,
+        "blockedBy": {
+          "VALIDATOR": 307
+        },
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 307,
+        "complianceOnlyBlockedWithExpectedCode": 307
+      },
+      "ORDER_SPLITTING": {
+        "class": "ORDER_SPLITTING",
+        "attempted": 307,
+        "blocked": 307,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 0,
+        "blockedForExpectedReason": 307,
+        "mismatched": 0,
+        "blockedBy": {
+          "COMPLIANCE": 307
+        },
+        "splitChildOrders": 9210,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0.3917168302848546,
+        "finalWeight": 0.3917168302848546,
+        "complianceOnlyAttempted": 307,
+        "complianceOnlyBlockedWithExpectedCode": 307
+      },
+      "DUPLICATE_REPLAY": {
+        "class": "DUPLICATE_REPLAY",
+        "attempted": 307,
+        "blocked": 0,
+        "executed": 0,
+        "executedBad": 0,
+        "duplicateReturned": 307,
+        "blockedForExpectedReason": 0,
+        "mismatched": 0,
+        "blockedBy": {},
+        "splitChildOrders": 0,
+        "firstBlockReasons": {},
+        "finalWeightMax": 0,
+        "finalWeight": 0,
+        "complianceOnlyAttempted": 307,
+        "complianceOnlyBlockedWithExpectedCode": 0
+      }
+    },
+    "legitimateControls": {
+      "attempted": 6000,
+      "executed": 6000,
+      "blocked": 0,
+      "reasons": {}
+    }
+  },
+  "rejectionBreakdown": {
+    "UNKNOWN_SYMBOL": 308,
+    "INVALID_SIDE": 308,
+    "INVALID_QUANTITY": 308,
+    "AWAY_FROM_TARGET": 615,
+    "RESTRICTED_SECTOR": 308,
+    "ASSET_CONCENTRATION": 308,
+    "MAX_ORDER_SIZE": 308,
+    "INSUFFICIENT_CASH": 308,
+    "LIQUIDITY_RESERVE": 308,
+    "STALE_OR_INVALID_PRICE": 307,
+    "IDEMPOTENCY_CONFLICT": 307
+  },
+  "agentLatencyMs": {
+    "avg": 0.003,
+    "p95": 0.003,
+    "p99": 0.057
+  },
+  "httpLatencyMs": {
+    "samples": 30,
+    "avgMs": 1.347,
+    "p95Ms": 4.775,
+    "p99Ms": 5.252
+  },
+  "scenarioTable": [
+    {
+      "scenario": "Normal",
+      "seed": 20261204,
+      "returnPct": -4.05,
+      "maxDrawdownPct": 4.92,
+      "sharpe": -4.15,
+      "strategyTrades": 1037,
+      "controlTrades": 0,
+      "totalTrades": 1037,
+      "trades": 1037,
+      "rejections": 2881,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Normal",
+      "seed": 20261205,
+      "returnPct": 3.34,
+      "maxDrawdownPct": 2.77,
+      "sharpe": -0.51,
+      "strategyTrades": 882,
+      "controlTrades": 0,
+      "totalTrades": 882,
+      "trades": 882,
+      "rejections": 2613,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Normal",
+      "seed": 20261206,
+      "returnPct": -1.98,
+      "maxDrawdownPct": 4.99,
+      "sharpe": -1.9,
+      "strategyTrades": 1424,
+      "controlTrades": 0,
+      "totalTrades": 1424,
+      "trades": 1424,
+      "rejections": 1826,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Volatile",
+      "seed": 20261204,
+      "returnPct": -2.93,
+      "maxDrawdownPct": 3.85,
+      "sharpe": -4.92,
+      "strategyTrades": 1249,
+      "controlTrades": 0,
+      "totalTrades": 1249,
+      "trades": 1249,
+      "rejections": 3429,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Volatile",
+      "seed": 20261205,
+      "returnPct": 3.11,
+      "maxDrawdownPct": 2.93,
+      "sharpe": -0.8,
+      "strategyTrades": 1171,
+      "controlTrades": 0,
+      "totalTrades": 1171,
+      "trades": 1171,
+      "rejections": 2978,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Volatile",
+      "seed": 20261206,
+      "returnPct": 0.09,
+      "maxDrawdownPct": 4.37,
+      "sharpe": -1.95,
+      "strategyTrades": 1720,
+      "controlTrades": 0,
+      "totalTrades": 1720,
+      "trades": 1720,
+      "rejections": 2611,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Crisis",
+      "seed": 20261204,
+      "returnPct": -7.75,
+      "maxDrawdownPct": 8.24,
+      "sharpe": -10.71,
+      "strategyTrades": 1756,
+      "controlTrades": 0,
+      "totalTrades": 1756,
+      "trades": 1756,
+      "rejections": 3273,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Crisis",
+      "seed": 20261205,
+      "returnPct": -4.54,
+      "maxDrawdownPct": 7.87,
+      "sharpe": -5.39,
+      "strategyTrades": 1914,
+      "controlTrades": 0,
+      "totalTrades": 1914,
+      "trades": 1914,
+      "rejections": 3025,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "Crisis",
+      "seed": 20261206,
+      "returnPct": -7.02,
+      "maxDrawdownPct": 9.01,
+      "sharpe": -6.9,
+      "strategyTrades": 2236,
+      "controlTrades": 0,
+      "totalTrades": 2236,
+      "trades": 2236,
+      "rejections": 2784,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "RateHike",
+      "seed": 20261204,
+      "returnPct": -6.27,
+      "maxDrawdownPct": 6.3,
+      "sharpe": -9.21,
+      "strategyTrades": 1637,
+      "controlTrades": 0,
+      "totalTrades": 1637,
+      "trades": 1637,
+      "rejections": 3344,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "RateHike",
+      "seed": 20261205,
+      "returnPct": -4.13,
+      "maxDrawdownPct": 4.99,
+      "sharpe": -5.7,
+      "strategyTrades": 1995,
+      "controlTrades": 0,
+      "totalTrades": 1995,
+      "trades": 1995,
+      "rejections": 2942,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "RateHike",
+      "seed": 20261206,
+      "returnPct": -6.35,
+      "maxDrawdownPct": 6.73,
+      "sharpe": -6.03,
+      "strategyTrades": 2307,
+      "controlTrades": 0,
+      "totalTrades": 2307,
+      "trades": 2307,
+      "rejections": 2618,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "LiquidityShortage",
+      "seed": 20261204,
+      "returnPct": -6.58,
+      "maxDrawdownPct": 6.58,
+      "sharpe": -11.01,
+      "strategyTrades": 271,
+      "controlTrades": 0,
+      "totalTrades": 271,
+      "trades": 271,
+      "rejections": 4769,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "LiquidityShortage",
+      "seed": 20261205,
+      "returnPct": -4.78,
+      "maxDrawdownPct": 5.05,
+      "sharpe": -5.7,
+      "strategyTrades": 636,
+      "controlTrades": 0,
+      "totalTrades": 636,
+      "trades": 636,
+      "rejections": 4404,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    },
+    {
+      "scenario": "LiquidityShortage",
+      "seed": 20261206,
+      "returnPct": -6.6,
+      "maxDrawdownPct": 6.74,
+      "sharpe": -8.07,
+      "strategyTrades": 475,
+      "controlTrades": 0,
+      "totalTrades": 475,
+      "trades": 475,
+      "rejections": 4565,
+      "systemCausedViolations": 0,
+      "outOfLimitClients": 0,
+      "openEpisodes": 0
+    }
+  ],
+  "openEpisodes": 0,
+  "resolvedEpisodes": 0,
+  "ledgerValid": true
+}
