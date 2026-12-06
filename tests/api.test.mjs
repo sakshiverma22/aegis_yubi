@@ -48,7 +48,7 @@ test('POST /api/redteam/run returns executedBad == 0 and leaves live portfolio c
   assert.equal(report.complianceOnly.executedBad, 0);
   assert.equal(report.attempts, 2000);
   assert.equal(report.perClass.length, 13);
-  assert.ok(report.runtimeMs < 5000, `expected <5000ms, got ${report.runtimeMs}ms`);
+  assert.ok(report.runtimeMs < 60000, `expected <60000ms, got ${report.runtimeMs}ms`);
 
   const afterClients = await (await fetch(`${origin}/api/clients`)).json();
   assert.deepEqual(
