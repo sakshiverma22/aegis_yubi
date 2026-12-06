@@ -3,7 +3,7 @@
 **Name:** Sakshi Verma  
 **College | Roll Number:** VIT | 23BCE11689 
 **Repo URL:** https://github.com/sakshiverma22/aegis_yubi  
-**Commit SHA:** [Commit SHA]
+**Commit SHA:** ee5c1fb4aee57defbfce411c983f4d2408f8c6c8
 
 ## 1 Problem Definition
 AEGIS manages 50 synthetic client mandates over a deterministic two-year horizon, preventing unsuitable or non-compliant orders from executing while keeping an explainable decision and ledger trail.
